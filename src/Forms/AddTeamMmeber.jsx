@@ -23,9 +23,14 @@ function AddTeamMember(){
         resolver: zodResolver(teamMemberSchema),
     });
 
+    async function onSubmit(data) {
+      console.log("Form submitted.", data);
+      await submitForm(TeamMemberAxiosFunction, data, 'Team member added successfully.');
+    }
+
     return(
         <>
-        <form onSubmit={handleSubmit((data) => submitForm(TeamMemberAxiosFunction, data, 'Team member added successfully.'))}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             
             <div className="d-flex justify-content-center align-items-center" style={{minHeight: "100vh"}}>
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>

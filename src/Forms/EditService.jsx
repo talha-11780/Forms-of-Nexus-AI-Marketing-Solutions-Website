@@ -44,9 +44,14 @@ function EditService(){
         resolver: zodResolver(editServiceSchema),
     });
 
+    async function onSubmit(data) {
+      console.log("Form submitted.", data);
+      await submitForm(EditServiceAxiosFunction, data, 'Service updated successfully.');
+    }
+
     return(
         <>
-        <form onSubmit={handleSubmit((data) => submitForm(EditServiceAxiosFunction, data, 'Service updated successfully.'))}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             
             <div className="d-flex justify-content-center align-items-center" style={{minHeight: "100vh"}}>
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>

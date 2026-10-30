@@ -28,9 +28,14 @@ function CampaignCreation(){
         resolver: zodResolver(campaignSchema),
     });
 
+    async function onSubmit(data) {
+      console.log("Form submitted.", data);
+      await submitForm(CampaignAxiosFunction, data, 'Campaign created successfully.');
+    }
+
     return(
         <>
-        <form onSubmit={handleSubmit((data) => submitForm(CampaignAxiosFunction, data, 'Campaign created successfully.'))}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             
             <div className="d-flex justify-content-center align-items-center" style={{minHeight: "100vh"}}>
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>

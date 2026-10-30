@@ -39,9 +39,14 @@ function Feedback(){
         resolver: zodResolver(feedbackSchema),
     });
 
+    async function onSubmit(data) {
+      console.log("Form submitted.", data);
+      await submitForm(FeedbackAxiosFunction, data, 'Feedback submitted successfully.');
+    }
+
     return(
         <>
-        <form onSubmit={handleSubmit((data) => submitForm(FeedbackAxiosFunction, data, 'Feedback submitted successfully.'))}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             
             <div className="d-flex justify-content-center align-items-center" style={{minHeight: "100vh"}}>
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>

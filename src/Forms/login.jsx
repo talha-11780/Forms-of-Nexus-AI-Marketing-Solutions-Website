@@ -25,6 +25,7 @@ function Login(){
     });
 
     async function onSubmit(data) {
+      console.log("Form submitted.", data);
       setSubmissionMessage('');
       try {
         const response = await LoginAxiosFunction(data);

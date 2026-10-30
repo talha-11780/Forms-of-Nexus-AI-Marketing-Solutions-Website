@@ -19,12 +19,18 @@ API.interceptors.response.use(
 );
 
 export async function RegistrationAxiosFunction(data) {
+  console.log("RegistrationAxiosFunction called");
   return await API.post("/Registration", data);
 }
 
-export const LoginAxiosFunction = (data) => API.post("/Login", data);
-export const ContactQueryAxiosFunction = (data) =>
-  API.post("/ContactUs", {
+export async function LoginAxiosFunction(data) {
+  console.log("LoginAxiosFunction called");
+  return await API.post("/Login", data);
+}
+
+export async function ContactQueryAxiosFunction(data) {
+  console.log("ContactQueryAxiosFunction called");
+  return await API.post("/ContactUs", {
     fullName: data.fullName,
     email: data.exampleInputEmail1,
     phone: data.phone,
@@ -33,24 +39,59 @@ export const ContactQueryAxiosFunction = (data) =>
     query: data.query,
     confirmContact: data.confirmContact,
   });
-export const CallBookingAxiosFunction = (data) => API.post("/BookFreeCall", data);
-export const CampaignAxiosFunction = (data) => API.post("/CampaignCreation", data);
-export const TeamMemberAxiosFunction = (data) => API.post("/AddTeamMember", data);
-export const ServiceAxiosFunction = (data) => API.post("/AddService", data);
-export const DeleteServiceAxiosFunction = (data) =>
-  API.post("/DeleteService", {
-    serviceSelect: data.serviceSelect,
-    confirmDelete: data.confirmDelete,
+}
+
+export async function CallBookingAxiosFunction(data) {
+  console.log("CallBookingAxiosFunction called");
+  return await API.post("/BookFreeCall", data);
+}
+
+export async function CampaignAxiosFunction(data) {
+  console.log("CampaignAxiosFunction called");
+  return await API.post("/CampaignCreation", data);
+}
+
+export async function TeamMemberAxiosFunction(data) {
+  console.log("TeamMemberAxiosFunction called");
+  return await API.post("/AddTeamMember", data);
+}
+
+export async function ServiceAxiosFunction(data) {
+  console.log("ServiceAxiosFunction called");
+  return await API.post("/AddService", data);
+}
+
+export async function DeleteServiceAxiosFunction(data) {
+  console.log("DeleteServiceAxiosFunction called");
+  return await API.delete("/DeleteService", {
+    data: {
+      serviceSelect: data.serviceSelect,
+      confirmDelete: data.confirmDelete,
+    },
   });
-export const EditServiceAxiosFunction = (data) =>
-  API.post("/EditService", {
+}
+
+export async function EditServiceAxiosFunction(data) {
+  console.log("EditServiceAxiosFunction called");
+  return await API.put("/EditService", {
     serviceSelect: data.serviceSelect,
     serviceName: data.serviceName,
     serviceDescription: data.serviceDescription,
     price: data.price,
   });
-export const ContentApprovalAxiosFunction = (data) =>
-  API.post("/ContentApproval", data);
-export const FeedbackAxiosFunction = (data) => API.post("/Feedback", data);
-export const ScheduledPostAxiosFunction = (data) =>
-  API.post("/PostScheduler", data);
+}
+
+export async function ContentApprovalAxiosFunction(data) {
+  console.log("ContentApprovalAxiosFunction called");
+  return await API.post("/ContentApproval", data);
+}
+
+export async function FeedbackAxiosFunction(data) {
+  console.log("FeedbackAxiosFunction called");
+  return await API.post("/Feedback", data);
+}
+
+export async function ScheduledPostAxiosFunction(data) {
+  console.log("ScheduledPostAxiosFunction called");
+  return await API.post("/PostScheduler", data);
+}

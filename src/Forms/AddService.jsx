@@ -46,9 +46,14 @@ function AddService(){
         resolver: zodResolver(serviceSchema),
     });
 
+    async function onSubmit(data) {
+      console.log("Form submitted.", data);
+      await submitForm(ServiceAxiosFunction, data, 'Service saved successfully.');
+    }
+
     return(
         <>
-        <form onSubmit={handleSubmit((data) => submitForm(ServiceAxiosFunction, data, 'Service saved successfully.'))}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             
             <div className="d-flex justify-content-center align-items-center" style={{minHeight: "100vh"}}>
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>

@@ -43,11 +43,11 @@ function Registration(){
         });
         setSubmissionMessage('Registration submitted successfully.');
       } catch (error) {
-        const responseMessage = error?.response?.data;
+        const responseData = error?.response?.data;
+        const responseMessage =
+          typeof responseData === 'string' ? responseData : responseData?.message;
         setSubmissionMessage(
-          typeof responseMessage === 'string'
-            ? responseMessage
-            : error?.message || 'Registration failed. Please try again.',
+          responseMessage || error?.message || 'Registration failed. Please try again.',
         );
       }
     }
