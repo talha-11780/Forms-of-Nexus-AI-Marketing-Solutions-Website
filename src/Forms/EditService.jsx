@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { EditServiceAxiosFunction, ViewServicesAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import FormWelcome from './FormWelcome';
 
 const serviceOptions = [
   'lead-generation',
@@ -123,6 +124,7 @@ function EditService(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Edit Service</h2>
 <p className="text-center text-muted mb-4">Update the details of an existing service.</p>
 

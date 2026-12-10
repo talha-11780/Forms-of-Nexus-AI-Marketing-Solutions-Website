@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { ServiceAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import FormWelcome from './FormWelcome';
 
 const categories = [
   'lead-generation',
@@ -59,6 +60,7 @@ function AddService(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Add New Service</h2>
 <p className="text-center text-muted mb-4">Add one service per category. Use Edit Service to change an existing service.</p>
 

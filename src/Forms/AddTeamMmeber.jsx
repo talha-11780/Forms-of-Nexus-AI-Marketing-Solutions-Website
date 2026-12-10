@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { TeamMemberAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import FormWelcome from './FormWelcome';
 
 const teamMemberSchema = z.object({
   memberName: z.string().trim().min(2, 'Full Name must be at least 2 characters').max(60),
@@ -36,6 +37,7 @@ function AddTeamMember(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Add New Team Member</h2>
 <p className="text-center text-muted mb-4">Invite a new member and assign their access level.</p>
 

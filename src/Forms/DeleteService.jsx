@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { DeleteServiceAxiosFunction, ViewServicesAxiosFunction } from '../Services/API';
+import FormWelcome from './FormWelcome';
 
 const deleteServiceSchema = z.object({
   serviceId: z.string().min(1, 'Please select a service'),
@@ -89,6 +90,7 @@ function DeleteService() {
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Delete Service</h2>
 <p className="text-center text-muted mb-4">Remove a service that is no longer offered on the website.</p>
 

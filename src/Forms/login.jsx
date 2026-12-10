@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { LoginAxiosFunction } from '../Services/API';
+import { useAuth } from '../context/AuthContext';
+import FormWelcome from './FormWelcome';
 
 const loginSchema = z.object({
   email: z.email('Enter a valid email address'),
@@ -16,6 +18,7 @@ function Login(){
     const [submissionMessage, setSubmissionMessage] = useState('');
     const navigate = useNavigate();
     const location = useLocation();
+    const { login } = useAuth();
     const {
         register,
         handleSubmit,
@@ -35,8 +38,11 @@ function Login(){
           setSubmissionMessage('This account does not have admin or marketing access.');
           return;
         }
-        sessionStorage.setItem('authToken', response.data.token);
-        sessionStorage.setItem('userAccess', response.data.isAdmin ? 'admin' : 'customer');
+        login(
+          response.data.token,
+          response.data.isAdmin ? 'admin' : 'customer',
+          response.data.fullName,
+        );
         const destination = response.data.isAdmin
           ? location.pathname.startsWith('/marketing/')
             ? '/marketing'
@@ -59,6 +65,7 @@ function Login(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Login Form</h2>
 <p className="text-center text-muted mb-4">Takes 60 seconds. We’ll analyze your business and send you a personalized AI automation roadmap within 24 hours.</p>
 

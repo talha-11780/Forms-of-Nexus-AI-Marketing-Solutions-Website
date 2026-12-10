@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { CampaignAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import FormWelcome from './FormWelcome';
 
 const campaignSchema = z.object({
   campaignName: z.string().trim().min(3, 'Campaign Name must be at least 3 characters').max(100),
@@ -41,6 +42,7 @@ function CampaignCreation(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Create New Campaign</h2>
 <p className="text-center text-muted mb-4">Set up a new marketing campaign for your clients.</p>
 

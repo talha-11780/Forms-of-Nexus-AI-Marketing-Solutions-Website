@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { ScheduledPostAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import FormWelcome from './FormWelcome';
 
 const postSchema = z.object({
   caption: z.string().trim().min(3, 'Caption must be at least 3 characters').max(500),
@@ -37,6 +38,7 @@ function PostScheduler(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Schedule Social Media Post</h2>
 <p className="text-center text-muted mb-4">Plan and queue your post for the right platform and time.</p>
 

@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { z } from 'zod';
 import { RegistrationAxiosFunction } from '../Services/API';
+import { useAuth } from '../context/AuthContext';
+import FormWelcome from './FormWelcome';
 
 const registrationSchema = z.object({
   fullName: z.string().trim().min(2, 'Full Name must be at least 2 characters').max(60),
@@ -22,11 +24,13 @@ const registrationSchema = z.object({
 
 function Registration(){
     const [submissionMessage, setSubmissionMessage] = useState('');
+    const { fullName } = useAuth();
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm({
+        defaultValues: { fullName: fullName ?? '' },
         resolver: zodResolver(registrationSchema),
     });
 
@@ -60,6 +64,7 @@ function Registration(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Get Your Free AI Growth Plan</h2>
 <p className="text-center text-muted mb-4">Takes 60 seconds. We’ll analyze your business and send you a personalized AI automation roadmap within 24 hours.</p>
 

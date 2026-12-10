@@ -1,6 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function MarketingMenu() {
+  const { isLoggedIn, userAccess, fullName, logout } = useAuth();
+  const navigate = useNavigate();
+
   return (
     <nav className="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
       <div className="container">
@@ -18,7 +22,26 @@ export default function MarketingMenu() {
         </button>
         <div className="collapse navbar-collapse" id="marketingMenu">
           <ul className="navbar-nav ms-auto">
-            <li className="nav-item"><Link className="nav-link" to="/marketing/login">Marketing Login</Link></li>
+            {isLoggedIn ? (
+              <>
+                <li className="nav-item">
+                  <span className="nav-link">{fullName} ({userAccess})</span>
+                </li>
+                <li className="nav-item">
+                  <button
+                    className="nav-link"
+                    onClick={() => {
+                      logout();
+                      navigate('/');
+                    }}
+                  >
+                    Logout
+                  </button>
+                </li>
+              </>
+            ) : (
+              <li className="nav-item"><Link className="nav-link" to="/marketing/login">Marketing Login</Link></li>
+            )}
             <li className="nav-item"><Link className="nav-link" to="/campaign">Create Campaign</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/content-approval">Approve Content</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/post-scheduler">Schedule Post</Link></li>

@@ -1,9 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function SiteNavbar() {
+  const { isLoggedIn, userAccess, fullName, logout } = useAuth();
+  const navigate = useNavigate();
+
   return (
     <nav className="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
       <div className="container-fluid">
+        {isLoggedIn && <span className="navbar-text me-2">{fullName}</span>}
         <Link className="navbar-brand" to="/">Nexus AI Marketing Solutions</Link>
         <button
           className="navbar-toggler"
@@ -34,9 +39,30 @@ export default function SiteNavbar() {
             <li className="nav-item"><Link className="nav-link" to="/book-call">Signature Offers</Link></li>
           </ul>
           <ul className="navbar-nav align-items-lg-center gap-lg-2">
-            <li className="nav-item"><Link className="btn btn-outline-info btn-sm" to="/admin">Admin</Link></li>
-            <li className="nav-item"><Link className="btn btn-outline-info btn-sm" to="/customer">Customer</Link></li>
-            <li className="nav-item"><Link className="btn btn-outline-info btn-sm" to="/marketing">Marketing Team</Link></li>
+            {isLoggedIn ? (
+              <>
+                <li className="nav-item">
+                  <span className="nav-link">({userAccess})</span>
+                </li>
+                <li className="nav-item">
+                  <button
+                    className="btn btn-outline-info btn-sm"
+                    onClick={() => {
+                      logout();
+                      navigate('/');
+                    }}
+                  >
+                    Logout
+                  </button>
+                </li>
+              </>
+            ) : (
+              <>
+                <li className="nav-item"><Link className="btn btn-outline-info btn-sm" to="/admin">Admin</Link></li>
+                <li className="nav-item"><Link className="btn btn-outline-info btn-sm" to="/customer">Customer</Link></li>
+                <li className="nav-item"><Link className="btn btn-outline-info btn-sm" to="/marketing">Marketing Team</Link></li>
+              </>
+            )}
           </ul>
         </div>
       </div>

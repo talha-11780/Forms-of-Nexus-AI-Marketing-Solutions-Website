@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { FeedbackAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import { useAuth } from '../context/AuthContext';
+import FormWelcome from './FormWelcome';
 
 const ratings = ['poor', 'average', 'good', 'excellent'];
 
@@ -31,11 +33,13 @@ const feedbackSchema = z.object({
 
 function Feedback(){
     const { submissionMessage, submitForm } = useFormSubmission();
+    const { fullName } = useAuth();
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm({
+        defaultValues: { fullName: fullName ?? '' },
         resolver: zodResolver(feedbackSchema),
     });
 
@@ -52,6 +56,7 @@ function Feedback(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Share Your Feedback</h2>
 <p className="text-center text-muted mb-4">We'd love to hear about your experience with our services.</p>
 

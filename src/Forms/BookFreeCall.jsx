@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { CallBookingAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import { useAuth } from '../context/AuthContext';
+import FormWelcome from './FormWelcome';
 
 const callSchema = z.object({
   fullName: z.string().trim().min(2, 'Full Name must be at least 2 characters').max(60),
@@ -15,11 +17,13 @@ const callSchema = z.object({
 
 function BookFreeCall(){
     const { submissionMessage, submitForm } = useFormSubmission();
+    const { fullName } = useAuth();
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm({
+        defaultValues: { fullName: fullName ?? '' },
         resolver: zodResolver(callSchema),
     });
 
@@ -36,6 +40,7 @@ function BookFreeCall(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Book Your Free Strategy Call</h2>
 <p className="text-center text-muted mb-4">Pick a time that works for you and our team will reach out to confirm.</p>
 

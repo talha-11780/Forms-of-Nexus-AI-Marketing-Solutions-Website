@@ -1,8 +1,10 @@
 import { Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function AdminOnly({ children }) {
-  return sessionStorage.getItem("authToken") &&
-    sessionStorage.getItem("userAccess") === "admin"
+  const { isLoggedIn, userAccess } = useAuth();
+
+  return isLoggedIn && userAccess === "admin"
     ? children
     : <Navigate to="/admin/login" replace />;
 }

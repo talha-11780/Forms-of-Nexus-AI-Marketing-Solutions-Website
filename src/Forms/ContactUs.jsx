@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { ContactQueryAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
+import { useAuth } from '../context/AuthContext';
+import FormWelcome from './FormWelcome';
 
 const contactSchema = z.object({
   fullName: z.string().trim().min(2, 'Full Name must be at least 2 characters').max(60),
@@ -20,11 +22,13 @@ const contactSchema = z.object({
 
 function ContactUs(){
     const { submissionMessage, submitForm } = useFormSubmission();
+    const { fullName } = useAuth();
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm({
+        defaultValues: { fullName: fullName ?? '' },
         resolver: zodResolver(contactSchema),
     });
 
@@ -41,6 +45,7 @@ function ContactUs(){
  <div className="card p-4 login-card" style={{maxWidth: "420px", width: "100%"}}>
 
 {/* Heading */}
+    <FormWelcome />
     <h2 className="text-center mb-2">Send Your Query</h2>
 <p className="text-center text-muted mb-4">Tell us about your business and our team will reply with a custom AI automation plan within 24 hours.</p>
 
