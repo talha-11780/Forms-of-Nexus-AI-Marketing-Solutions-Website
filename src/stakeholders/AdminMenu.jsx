@@ -20,6 +20,7 @@ export default function AdminMenu() {
           <ul className="navbar-nav ms-auto">
             <li className="nav-item"><Link className="nav-link" to="/admin/login">Admin Login</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/add-service">Add Service</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/view-services">View Services</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/edit-service">Edit Service</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/delete-service">Delete Service</Link></li>
           </ul>

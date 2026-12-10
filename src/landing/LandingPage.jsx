@@ -4,11 +4,8 @@ import slide2 from '../assets/images/slide2.png';
 import slide3 from '../assets/images/slide3.png';
 import card1 from '../assets/images/card1.png';
 import service1 from '../assets/images/service1.png';
-import service2 from '../assets/images/service2.png';
-import service3 from '../assets/images/service3.png';
-import service4 from '../assets/images/service4.jpg';
-import service5 from '../assets/images/service5.jpg';
-import service6 from '../assets/images/service6.jpg';
+import { useEffect, useState } from 'react';
+import { PublicServicesAxiosFunction } from '../Services/API';
 import { Link } from 'react-router-dom';
 
 const slides = [slide1, slide2, slide3];
@@ -21,16 +18,61 @@ const problems = [
   { title: 'Weak online presence = missed opportunities', text: "Leads are everywhere. You're not capturing them." },
 ];
 
-const services = [
-  { img: service1, title: 'AI Lead Generation Systems', text: 'Generate qualified leads using AI-powered funnels, landing pages, smart forms, chatbot capture, and automated outreach workflows.' },
-  { img: service2, title: 'AI Sales Automation', text: 'Automate follow-ups, appointment booking, lead nurturing, and CRM pipeline workflows to improve conversions and response time.' },
-  { img: service3, title: 'AI Customer Support Automation', text: 'Provide faster support and better customer experience with AI assistants, FAQ bots, and multi-channel response workflows.' },
-  { img: service4, title: 'AI Marketing Automation', text: 'Automate parts of your marketing workflow including email sequences, customer journeys, and content support systems.' },
-  { img: service5, title: 'Business Process Automation', text: 'Reduce repetitive work by automating onboarding, reporting, admin operations, internal communication, and workflow management.' },
-  { img: service6, title: 'Local Business Growth Automation', text: 'Specially designed for clinics, consultants, and agencies in Pakistan and GCC to dominate their local market.' },
-];
+function formatServicePrice(price) {
+  const numericPrice = Number(price);
+
+  if (!Number.isFinite(numericPrice)) {
+    return null;
+  }
+
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 2,
+  }).format(numericPrice);
+}
 
 export default function LandingPage() {
+  const [services, setServices] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadServices() {
+      try {
+        const response = await PublicServicesAxiosFunction();
+        const fetchedServices = response.data?.services;
+
+        if (!Array.isArray(fetchedServices)) {
+          throw new Error('The services API returned an unexpected response.');
+        }
+
+        if (isMounted) {
+          setServices(fetchedServices);
+          setErrorMessage('');
+        }
+      } catch (error) {
+        if (isMounted) {
+          setErrorMessage(
+            error.response?.data?.message ||
+            error.message ||
+            'Unable to load services.'
+          );
+        }
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    }
+
+    loadServices();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="landing">
       {/* Carousel */}
@@ -143,16 +185,40 @@ export default function LandingPage() {
       {/* Service cards */}
       <div className="container my-5" id="services">
         <div className="row row-cols-1 row-cols-md-3 g-4">
-          {services.map((s) => (
-            <div className="col" id={`service-${s.title.toLowerCase().replaceAll(' ', '-')}`} key={s.title}>
+          {isLoading && (
+            <div className="col-12">
+              <p className="text-center" role="status">Loading services...</p>
+            </div>
+          )}
+          {errorMessage && (
+            <div className="col-12">
+              <p className="text-center text-danger" role="alert">
+                Could not load services: {errorMessage}
+              </p>
+            </div>
+          )}
+          {!isLoading && !errorMessage && services.length === 0 && (
+            <div className="col-12">
+              <p className="text-center text-white-50">No services are available.</p>
+            </div>
+          )}
+          {!isLoading && !errorMessage && services.map((service, index) => (
+            <div className="col" id={`service-${service.category}`} key={service._id ?? service.id ?? service.category ?? index}>
               <div className="card h-100">
-                <img src={s.img} className="card-img-top" alt={s.title} />
+                <img src={service.imageUrl || service1} className="card-img-top" alt={service.serviceName} />
                 <div className="card-body">
-                  <h4 className="card-title">{s.title}</h4>
-                  <p className="card-text">{s.text}</p>
+                  <h4 className="card-title">{service.serviceName}</h4>
+                  <p className="card-text">{service.serviceDescription}</p>
+                  {formatServicePrice(service.price) && (
+                    <p className="card-text mb-0">
+                      {formatServicePrice(service.price)}
+                    </p>
+                  )}
                 </div>
                 <div className="card-footer">
-                  <small className="text-body-secondary">Learn more &rarr;</small>
+                  <button type="button" className="btn btn-primary w-100">
+                    Learn more &rarr;
+                  </button>
                 </div>
               </div>
             </div>

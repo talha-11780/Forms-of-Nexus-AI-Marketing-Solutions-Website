@@ -61,10 +61,19 @@ export async function ServiceAxiosFunction(data) {
   return await API.post("/AddService", data);
 }
 
+export async function ViewServicesAxiosFunction() {
+  return await API.get("/Services");
+}
+
+export async function PublicServicesAxiosFunction() {
+  return await API.get("/PublicServices");
+}
+
 export async function DeleteServiceAxiosFunction(data) {
   console.log("DeleteServiceAxiosFunction called");
   return await API.delete("/DeleteService", {
     data: {
+      serviceId: data.serviceId,
       serviceSelect: data.serviceSelect,
       confirmDelete: data.confirmDelete,
     },

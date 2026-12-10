@@ -13,6 +13,7 @@ import AddTeamMember from "./Forms/AddTeamMmeber.jsx";
 import AddService from "./Forms/AddService.jsx";
 import DeleteService from "./Forms/DeleteService.jsx";
 import EditService from "./Forms/EditService.jsx";
+import ViewServices from "./Forms/ViewServices.jsx";
 import BookFreeCall from "./Forms/BookFreeCall.jsx";
 import AdminMenu from "./stakeholders/AdminMenu.jsx";
 import CustomerMenu from "./stakeholders/CustomerMenu.jsx";
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
       { path: "/post-scheduler", element: <AdminOnly><><MarketingMenu /><PostScheduler /></></AdminOnly> },
       { path: "/add-team-member", element: <AdminOnly><><MarketingMenu /><AddTeamMember /></></AdminOnly> },
       { path: "/add-service", element: <AdminOnly><><AdminMenu /><AddService /></></AdminOnly> },
+      { path: "/view-services", element: <AdminOnly><><AdminMenu /><ViewServices /></></AdminOnly> },
       { path: "/delete-service", element: <AdminOnly><><AdminMenu /><DeleteService /></></AdminOnly> },
       { path: "/edit-service", element: <AdminOnly><><AdminMenu /><EditService /></></AdminOnly> },
       { path: "/book-call", element: <BookFreeCall /> },

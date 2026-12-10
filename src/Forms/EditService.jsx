@@ -1,8 +1,9 @@
 import './Login.css';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { EditServiceAxiosFunction } from '../Services/API';
+import { EditServiceAxiosFunction, ViewServicesAxiosFunction } from '../Services/API';
 import { useFormSubmission } from '../Services/useFormSubmission';
 
 const serviceOptions = [
@@ -36,13 +37,78 @@ const editServiceSchema = z.object({
 
 function EditService(){
     const { submissionMessage, submitForm } = useFormSubmission();
+    const [services, setServices] = useState([]);
+    const [isLoadingServices, setIsLoadingServices] = useState(true);
+    const [servicesError, setServicesError] = useState('');
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
+        setValue,
+        watch,
     } = useForm({
         resolver: zodResolver(editServiceSchema),
+        defaultValues: {
+          serviceSelect: '',
+          serviceName: '',
+          serviceDescription: '',
+          price: 0,
+        },
     });
+
+    useEffect(() => {
+      let isMounted = true;
+
+      async function loadServices() {
+        try {
+          const response = await ViewServicesAxiosFunction();
+          const currentServices = response.data.services;
+          if (!Array.isArray(currentServices)) {
+            throw new Error('The services API returned an unexpected response.');
+          }
+
+          if (isMounted) {
+            setServices(currentServices);
+            setServicesError('');
+          }
+        } catch (error) {
+          if (isMounted) {
+            const responseMessage = error.response?.data?.message ?? error.message;
+            setServicesError(typeof responseMessage === 'string' ? responseMessage : 'Unable to load services.');
+          }
+        } finally {
+          if (isMounted) {
+            setIsLoadingServices(false);
+          }
+        }
+      }
+
+      loadServices();
+
+      return () => {
+        isMounted = false;
+      };
+    }, []);
+
+    const selectedServiceValue = watch('serviceSelect');
+
+    useEffect(() => {
+      if (!selectedServiceValue) {
+        return;
+      }
+
+      const matchedService = services.find(
+        (service) => String(service.category ?? service.serviceSelect) === selectedServiceValue,
+      );
+
+      if (!matchedService) {
+        return;
+      }
+
+      setValue('serviceName', matchedService.serviceName ?? '');
+      setValue('serviceDescription', matchedService.serviceDescription ?? '');
+      setValue('price', Number(matchedService.price ?? 0));
+    }, [selectedServiceValue, services, setValue]);
 
     async function onSubmit(data) {
       console.log("Form submitted.", data);
@@ -60,15 +126,18 @@ function EditService(){
     <h2 className="text-center mb-2">Edit Service</h2>
 <p className="text-center text-muted mb-4">Update the details of an existing service.</p>
 
+{servicesError && <p className="alert alert-danger" role="alert">Could not load services: {servicesError}</p>}
+
 {/* Select Service */}
 <div className="mb-3">
   <label htmlFor="serviceSelect" className="form-label">Select Service</label>
-  <select className="form-select" id="serviceSelect" {...register('serviceSelect')}>
-    <option value="">Select Service to Edit</option>
-    <option value="lead-generation">AI Lead Generation</option>
-    <option value="sales-automation">AI Sales Automation</option>
-    <option value="marketing-automation">AI Marketing Automation</option>
-    <option value="customer-support">Customer Support Automation</option>
+  <select className="form-select" id="serviceSelect" disabled={isLoadingServices || services.length === 0} {...register('serviceSelect')}>
+    <option value="">{isLoadingServices ? 'Loading services...' : 'Select Service to Edit'}</option>
+    {services.map((service) => (
+      <option key={service._id ?? service.id ?? service.category} value={service.category ?? service.serviceSelect}>
+        {service.serviceName}
+      </option>
+    ))}
   </select>
   {errors.serviceSelect && <span className="text-danger">{errors.serviceSelect.message}</span>}
 </div>
@@ -95,7 +164,7 @@ function EditService(){
 </div>
 
 {/* Button */}
-<button type="submit" className="btn login-btn" disabled={isSubmitting}>{isSubmitting ? 'Saving...' : 'Save Changes'}</button>
+<button type="submit" className="btn login-btn" disabled={isSubmitting || isLoadingServices || services.length === 0}>{isSubmitting ? 'Saving...' : 'Save Changes'}</button>
 {submissionMessage && <p role="status" className="mt-3 mb-0">{submissionMessage}</p>}
   </div>
   </div>
